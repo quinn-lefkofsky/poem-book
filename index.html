@@ -39,6 +39,11 @@ h1{font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1.05;margin:0 0 
 .cover h1{font-size:clamp(34px,4.4vw,60px);font-weight:500;line-height:1.08;margin:0;max-width:20ch}
 .portrait{width:min(56vh,82vw);aspect-ratio:1;margin:0;position:relative;background:#fdfefd}
 .portrait video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.explain{position:absolute;top:12px;left:12px;z-index:2;border:0;border-radius:999px;background:#1f5fd6;color:#fff;font:500 15px/1 "EB Garamond",Garamond,serif;letter-spacing:.02em;padding:9px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.explain:hover{background:#174bb0}
+.explain:focus-visible{outline:2px solid #1f5fd6;outline-offset:3px}
+.note{position:absolute;inset:0;z-index:1;background:rgba(255,255,255,.96);padding:64px 24px 24px;font-size:18px;line-height:1.5;text-align:left;overflow-y:auto;display:none}
+.note.open{display:block}
 @media(max-width:1000px){.slide{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px}.poem{grid-column:1}.frame{grid-column:2}}
 @media(max-width:700px){.slide{display:block;padding:32px 20px 120px}.poem{max-height:none;overflow:visible}.frame{margin-top:32px;max-width:420px}}
 @media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.next{transition:none}}
@@ -157,17 +162,20 @@ I’ll dig with it.`]}
 ];
 const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stanza=(txt,ind)=>ind?txt.split('\n').map((l,i)=>i%2?`<span class="indent">${esc(l)}</span>`:esc(l)).join('\n'):esc(txt);
+const notes={cover:'',invictus:'',dash:'',dancing:'',arena:'',digging:''};
+const btn=k=>`<button class="explain" type="button" aria-expanded="false">Explanation</button><div class="note">${esc(notes[k]||'Explanation coming soon.')}</div>`;
 const deck=document.getElementById('deck');
-deck.innerHTML=`<section class="slide cover" id="cover" aria-label="Cover"><h1>Quinn Lefkofsky’s Animated Poem Book</h1><figure class="portrait"><video src="video/cover.mp4" muted playsinline preload="auto" aria-label="Pencil portrait of Quinn Lefkofsky being sketched"></video></figure></section>`+poems.map((p,i)=>`<section class="slide${p.quote?' quote':''}" id="s${i}" aria-label="${p.quote?'Quote':esc(p.t)}">
+deck.innerHTML=`<section class="slide cover" id="cover" aria-label="Cover"><h1>Quinn Lefkofsky’s Animated Poem Book</h1><figure class="portrait">${btn('cover')}<video src="video/cover.mp4" muted playsinline preload="auto" aria-label="Pencil portrait of Quinn Lefkofsky being sketched"></video></figure></section>`+poems.map((p,i)=>`<section class="slide${p.quote?' quote':''}" id="s${i}" aria-label="${p.quote?'Quote':esc(p.t)}">
 <article class="poem">
 ${p.t?`<h1>${esc(p.t)}</h1>`:''}
 ${p.quote?'':`<p class="by">${esc(p.a)}</p>`}
 <div class="body">${p.s.map(x=>`<p>${stanza(x,p.indent)}</p>`).join('')}</div>
 ${p.quote?`<p class="by">— ${esc(p.a)}</p>`:''}
 </article>
-<figure class="frame"><video src="video/${p.img}.mp4" poster="upload/${p.img}.jpg" autoplay muted loop playsinline aria-label="Pencil drawing for ${p.quote?'the quote':esc(p.t)}"></video></figure>
+<figure class="frame">${btn(p.img)}<video src="video/${p.img}.mp4" poster="upload/${p.img}.jpg" autoplay muted loop playsinline aria-label="Pencil drawing for ${p.quote?'the quote':esc(p.t)}"></video></figure>
 </section>`).join('');
 history.scrollRestoration='manual';deck.scrollLeft=0;addEventListener('pageshow',()=>{deck.scrollLeft=0});
+deck.addEventListener('click',e=>{const b=e.target.closest('.explain');if(!b)return;const n=b.nextElementSibling,o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Explanation'});
 const slides=[...deck.children];
 let cur=0;
 const go=i=>{cur=(i+slides.length)%slides.length;slides[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
