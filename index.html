@@ -165,7 +165,7 @@ const stanza=(txt,ind)=>ind?txt.split('\n').map((l,i)=>i%2?`<span class="indent"
 const notes={cover:'',invictus:'',dash:'',dancing:'',arena:'',digging:''};
 const btn=k=>`<button class="explain" type="button" aria-expanded="false">Explanation</button><div class="note">${esc(notes[k]||'Explanation coming soon.')}</div>`;
 const deck=document.getElementById('deck');
-deck.innerHTML=`<section class="slide cover" id="cover" aria-label="Cover"><h1>Quinn Lefkofsky’s Animated Poem Book</h1><figure class="portrait">${btn('cover')}<video src="video/cover.mp4" muted playsinline preload="auto" aria-label="Pencil portrait of Quinn Lefkofsky being sketched"></video></figure></section>`+poems.map((p,i)=>`<section class="slide${p.quote?' quote':''}" id="s${i}" aria-label="${p.quote?'Quote':esc(p.t)}">
+deck.innerHTML=`<section class="slide cover" id="cover" aria-label="Cover"><h1>Quinn Lefkofsky’s Animated Poem Book</h1><figure class="portrait"><video src="video/cover.mp4" muted playsinline preload="auto" aria-label="Pencil portrait of Quinn Lefkofsky being sketched"></video></figure></section>`+poems.map((p,i)=>`<section class="slide${p.quote?' quote':''}" id="s${i}" aria-label="${p.quote?'Quote':esc(p.t)}">
 <article class="poem">
 ${p.t?`<h1>${esc(p.t)}</h1>`:''}
 ${p.quote?'':`<p class="by">${esc(p.a)}</p>`}
