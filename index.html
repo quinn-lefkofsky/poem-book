@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinn Lefkofsky’s Animated Poem Book</title>
+<meta name="claude:search" content="A quiet, gallery-style slideshow of five poems and a closing quote, one per slide. Each slide sets the poem in EB Garamond on a white page with an image frame beside it, and a black arrow button moves to the next slide. Includes The Man in the Arena, Invictus, The Dash, Digging and a quote about dancing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: formal, elegant, quiet; a printed chapbook.
+IDEA: a gallery wall: each poem hung beside its picture.
+PICTURE: the poem itself plus a framed image placeholder.
+COLOUR and TYPE: pure white, ink #111, black button; EB Garamond throughout.
+LAYOUT: poem right of centre, image frame to its right, round black ">" bottom right.
+*/
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#6b6b6b;--line:#e4e4e4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Garamond,"Times New Roman",serif;overflow:hidden}
+.deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,400px) minmax(0,.35fr);gap:clamp(32px,5vw,88px);align-items:center;padding:clamp(40px,7vh,96px) max(5vw,20px) 120px}
+.poem{grid-column:2;max-height:100%;overflow-y:auto;padding-right:8px;scrollbar-width:thin}
+h1{font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.by{font-style:italic;color:var(--soft);font-size:18px;margin:0 0 32px}
+.body p{margin:0 0 1.1em;white-space:pre-line}
+.body .indent{padding-left:2em;display:inline-block}
+.quote .body p{font-size:clamp(26px,2.6vw,36px);line-height:1.3;font-style:italic;white-space:normal}
+.frame{grid-column:3;width:100%;aspect-ratio:3/4;margin:0;border:1px solid var(--line);background:#fafafa;position:relative;overflow:hidden}
+.next:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.next{position:fixed;right:max(4vw,20px);bottom:max(5vh,20px);width:60px;height:60px;border-radius:50%;border:0;background:#000;color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.next:hover{transform:translateX(3px)}
+.next svg{width:22px;height:22px}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,40px);text-align:center;padding:clamp(32px,6vh,72px) 20px 110px}
+.cover h1{font-size:clamp(34px,4.4vw,60px);font-weight:500;line-height:1.08;margin:0;max-width:20ch}
+.portrait{width:min(56vh,82vw);aspect-ratio:1;margin:0;position:relative;background:#fdfefd}
+.portrait video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:1000px){.slide{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px}.poem{grid-column:1}.frame{grid-column:2}}
+@media(max-width:700px){.slide{display:block;padding:32px 20px 120px}.poem{max-height:none;overflow:visible}.frame{margin-top:32px;max-width:420px}}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.next{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-label="Poems"></main>
+<button class="next" id="next" aria-label="Next poem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<script>
+{
+const poems=[
+{t:"Invictus",a:"William Ernest Henley",img:"invictus",indent:true,s:[
+`Out of the night that covers me,
+Black as the pit from pole to pole,
+I thank whatever gods may be
+For my unconquerable soul.`,
+`In the fell clutch of circumstance
+I have not winced nor cried aloud.
+Under the bludgeonings of chance
+My head is bloody, but unbowed.`,
+`Beyond this place of wrath and tears
+Looms but the Horror of the shade,
+And yet the menace of the years
+Finds and shall find me unafraid.`,
+`It matters not how strait the gate,
+How charged with punishments the scroll,
+I am the master of my fate,
+I am the captain of my soul.`]},
+{t:"The Dash",a:"Linda Ellis",img:"dash",s:[
+`I read of a man who stood to speak
+at the funeral of a friend.
+He referred to the dates on the tombstone
+from the beginning to the end.`,
+`He noted first came the date of the birth
+and spoke the following date with tears.
+But he said what mattered most of all
+was the dash between the years.`,
+`For that dash represents all the time
+that they spent life on Earth.
+And now only those who loved them
+know what that little line is worth.`,
+`For it matters not how much we own,
+the cars, the house, the cash.
+What matters is how we live and love,
+and how we spend our dash.`,
+`So, think about this long and hard.
+Are there things you'd like to change?
+For you never know how much time is left
+that can still be rearranged.`,
+`If we could just slow down enough
+to consider what's true and real,
+and always try to understand
+the way other people feel.`,
+`And be less quick to anger,
+and show appreciation more,
+and love the people in our lives
+like we've never loved before.`,
+`If we treat each other with respect
+and more often wear a smile,
+remembering that this special dash
+might only last a little while.`,
+`So, when your eulogy is being read
+with your life's actions to rehash,
+would you be proud of the things they say
+about how you spent your dash?`]},
+{t:"",a:"Unknown",quote:true,img:"dancing",s:[
+`“And those who were seen dancing were thought to be insane by those who could not hear the music.”`]},
+{t:"The Man in the Arena",a:"Theodore Roosevelt",img:"arena",s:[
+`It is not the critic who counts;
+not the man who points out how the strong man stumbles,
+or where the doer of deeds could have done them better.`,
+`The credit belongs to the man who is actually in the arena,
+whose face is marred by dust and sweat and blood;
+who strives valiantly;
+who errs, who comes short again and again,
+because there is no effort without error and shortcoming;
+but who does actually strive to do the deeds;
+who knows great enthusiasms, the great devotions;
+who spends himself in a worthy cause;
+who at the best knows in the end the triumph of high achievement,
+and who at the worst, if he fails, at least fails while daring greatly,
+so that his place shall never be with those cold and timid souls
+who neither know victory nor defeat.`]},
+{t:"Digging",a:"Seamus Heaney",img:"digging",s:[
+`Between my finger and my thumb
+The squat pen rests; snug as a gun.`,
+`Under my window, a clean rasping sound
+When the spade sinks into gravelly ground:
+My father, digging. I look down`,
+`Till his straining rump among the flowerbeds
+Bends low, comes up twenty years away
+Stooping in rhythm through potato drills
+Where he was digging.`,
+`The coarse boot nestled on the lug, the shaft
+Against the inside knee was levered firmly.
+He rooted out tall tops, buried the bright edge deep
+To scatter new potatoes that we picked,
+Loving their cool hardness in our hands.`,
+`By God, the old man could handle a spade.
+Just like his old man.`,
+`My grandfather cut more turf in a day
+Than any other man on Toner’s bog.
+Once I carried him milk in a bottle
+Corked sloppily with paper. He straightened up
+To drink it, then fell to right away
+Nicking and slicing neatly, heaving sods
+Over his shoulder, going down and down
+For the good turf. Digging.`,
+`The cold smell of potato mould, the squelch and slap
+Of soggy peat, the curt cuts of an edge
+Through living roots awaken in my head.
+But I’ve no spade to follow men like them.`,
+`Between my finger and my thumb
+The squat pen rests.
+I’ll dig with it.`]}
+];
+const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stanza=(txt,ind)=>ind?txt.split('\n').map((l,i)=>i%2?`<span class="indent">${esc(l)}</span>`:esc(l)).join('\n'):esc(txt);
+const deck=document.getElementById('deck');
+deck.innerHTML=`<section class="slide cover" id="cover" aria-label="Cover"><h1>Quinn Lefkofsky’s Animated Poem Book</h1><figure class="portrait"><video src="video/cover.mp4" muted playsinline preload="auto" aria-label="Pencil portrait of Quinn Lefkofsky being sketched"></video></figure></section>`+poems.map((p,i)=>`<section class="slide${p.quote?' quote':''}" id="s${i}" aria-label="${p.quote?'Quote':esc(p.t)}">
+<article class="poem">
+${p.t?`<h1>${esc(p.t)}</h1>`:''}
+${p.quote?'':`<p class="by">${esc(p.a)}</p>`}
+<div class="body">${p.s.map(x=>`<p>${stanza(x,p.indent)}</p>`).join('')}</div>
+${p.quote?`<p class="by">— ${esc(p.a)}</p>`:''}
+</article>
+<figure class="frame"><video src="video/${p.img}.mp4" poster="upload/${p.img}.jpg" autoplay muted loop playsinline aria-label="Pencil drawing for ${p.quote?'the quote':esc(p.t)}"></video></figure>
+</section>`).join('');
+const slides=[...deck.children];
+let cur=0;
+const go=i=>{cur=(i+slides.length)%slides.length;slides[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);const v=e.target.querySelector('video');if(v){v.currentTime=0;v.play().catch(()=>{})}}},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
