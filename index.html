@@ -167,6 +167,7 @@ ${p.quote?`<p class="by">— ${esc(p.a)}</p>`:''}
 </article>
 <figure class="frame"><video src="video/${p.img}.mp4" poster="upload/${p.img}.jpg" autoplay muted loop playsinline aria-label="Pencil drawing for ${p.quote?'the quote':esc(p.t)}"></video></figure>
 </section>`).join('');
+history.scrollRestoration='manual';deck.scrollLeft=0;addEventListener('pageshow',()=>{deck.scrollLeft=0});
 const slides=[...deck.children];
 let cur=0;
 const go=i=>{cur=(i+slides.length)%slides.length;slides[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
